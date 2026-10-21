@@ -19,6 +19,7 @@ export default function Home() {
       <ServiceSection />
       <FeatureSection
         id="why-title"
+        sectionId="why-choose-us"
         eyebrow="Why Choose Us"
         title="Principles you can rely on"
         points={whyChooseUs}

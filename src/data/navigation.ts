@@ -1,22 +1,19 @@
 import type { FooterColumn, NavigationItem } from '@/types';
 
+/** Header links scroll to sections of the landing page instead of opening separate pages. */
 export const mainNavigation: NavigationItem[] = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about-us' },
-  { label: 'Financial Solutions', to: '/financial-solutions' },
-  { label: 'Why Choose Us', to: '/why-choose-us' },
-  {
-    label: 'Resources',
-    to: '/faqs',
-    children: [
-      { label: 'FAQs', to: '/faqs' },
-      { label: 'Policies & Disclosures', to: '/policies' },
-      { label: 'Grievance Redressal', to: '/grievance-redressal' },
-    ],
-  },
-  { label: 'Contact Us', to: '/contact-us' },
+  { label: 'Home', to: '/#home' },
+  { label: 'About Us', to: '/#about' },
+  { label: 'Financial Solutions', to: '/#solutions' },
+  { label: 'Why Choose Us', to: '/#why-choose-us' },
+  { label: 'FAQs', to: '/#faqs' },
+  { label: 'Contact Us', to: '/#contact' },
 ];
 
+/** Section ids on the landing page, in page order, used to highlight the active link. */
+export const navSectionIds: readonly string[] = mainNavigation.map(
+  (item) => item.to.split('#')[1] ?? '',
+);
 export const footerColumns: FooterColumn[] = [
   {
     title: 'Company',

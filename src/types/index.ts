@@ -34,7 +34,10 @@ export interface FAQItem {
 
 export interface ContactInfo {
   email: string | null;
+  /** Phone numbers as displayed, e.g. "0755 - 4202308, 4276976". */
   phone: string | null;
+  /** Dialable numbers (with STD code) used for tel: links. */
+  phoneNumbers: string[];
   address: string | null;
   officeHours: string | null;
 }
@@ -49,6 +52,8 @@ export interface CompanyInfo {
   incorporationDate: string;
   incorporationRoc: string;
   currentRoc: string;
+  /** Previous legal name, shown on regulatory disclosures. */
+  formerName: string | null;
   rbiOffice: string;
   operatingLocations: string[];
   /** Official identifiers: null means "not yet supplied" and renders as a placeholder. */

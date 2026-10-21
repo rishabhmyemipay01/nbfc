@@ -43,7 +43,11 @@ export default function AboutStory({ variant = 'about' }: AboutStoryProps) {
   ];
 
   return (
-    <Section labelledBy="who-title" className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
+    <Section
+      id="about"
+      labelledBy="who-title"
+      className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24"
+    >
       <Reveal className="relative mb-10 lg:mb-0">
         <div
           aria-hidden="true"

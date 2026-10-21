@@ -6,6 +6,7 @@ import { company } from '@/config/company';
 export default function HeroSection() {
   return (
     <section
+      id="home"
       aria-labelledby="hero-title"
       className="relative flex flex-col overflow-hidden bg-surface"
     >

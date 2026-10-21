@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Placeholder } from '@/components/common/Placeholder';
 import { Container } from '@/components/ui/Container';
@@ -28,10 +29,44 @@ export default function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
             {company.description}
           </p>
-          <address className="mt-6 space-y-1.5 text-sm text-white/75 not-italic">
-            <p>{contact.address ?? <Placeholder label="Registered office address" />}</p>
-            <p>{contact.email ?? <Placeholder label="Email" />}</p>
-            <p>{contact.phone ?? <Placeholder label="Phone" />}</p>
+          <address className="mt-6 space-y-3 text-sm text-white/80 not-italic">
+            <p className="flex gap-3">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
+              <span>
+                <span className="block font-semibold text-white">Registered Office</span>
+                {contact.address ?? <Placeholder label="Registered office address" />}
+              </span>
+            </p>
+            <p className="flex gap-3">
+              <Phone className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
+              <span>
+                {contact.phoneNumbers.length > 0 ? (
+                  contact.phoneNumbers.map((n, i) => (
+                    <span key={n}>
+                      {i > 0 && ', '}
+                      <a
+                        href={`tel:${n.replace(/[^+\d]/g, '')}`}
+                        className="hover:text-white hover:underline"
+                      >
+                        {n}
+                      </a>
+                    </span>
+                  ))
+                ) : (
+                  <Placeholder label="Phone" />
+                )}
+              </span>
+            </p>
+            <p className="flex gap-3">
+              <Mail className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
+              {contact.email ? (
+                <a href={`mailto:${contact.email}`} className="hover:text-white hover:underline">
+                  {contact.email}
+                </a>
+              ) : (
+                <Placeholder label="Email" />
+              )}
+            </p>
           </address>
         </div>
 
@@ -61,8 +96,10 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <Container className="space-y-3 py-6 text-xs leading-relaxed text-white/60">
           <p>
-            {company.name} is a Non-Banking Financial Company and is not a bank. CIN:{' '}
-            {company.cin ?? <Placeholder label="CIN" />} · RBI Certificate of Registration:{' '}
+            {company.name}
+            {company.formerName && ` (formerly known as ${company.formerName})`} is a Non-Banking
+            Financial Company and is not a bank. CIN: {company.cin ?? <Placeholder label="CIN" />} ·
+            RBI Certificate of Registration:{' '}
             {company.rbiRegistrationNumber ?? <Placeholder label="RBI registration no." />}
           </p>
           <p>

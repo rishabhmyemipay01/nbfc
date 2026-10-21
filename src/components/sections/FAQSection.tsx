@@ -6,7 +6,11 @@ import FAQAccordion from './FAQAccordion';
 
 export default function FAQSection() {
   return (
-    <Section labelledBy="faq-title" className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <Section
+      id="faqs"
+      labelledBy="faq-title"
+      className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20"
+    >
       <div>
         <SectionHeading
           id="faq-title"

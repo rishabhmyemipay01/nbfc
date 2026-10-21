@@ -254,6 +254,7 @@ export const policySections: Record<string, PolicySection[]> = {
       heading: 'Corporate identity',
       facts: [
         { label: 'Legal name', value: name },
+        { label: 'Formerly known as', value: company.formerName },
         { label: 'Corporate Identification Number (CIN)', value: company.cin },
         { label: 'Date of incorporation', value: company.incorporationDate },
         { label: 'Originally registered with', value: company.incorporationRoc },

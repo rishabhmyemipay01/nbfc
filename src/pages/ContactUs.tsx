@@ -52,9 +52,9 @@ export default function ContactUs() {
           title="Our contact details"
           description="Reach out by phone or email, or visit our office."
         />
-        <ReviewNotice>
-          Official contact details have not been supplied. Add them in src/config/company.ts.
-        </ReviewNotice>
+        {contact.officeHours === null && (
+          <ReviewNotice>Office hours have not been supplied yet.</ReviewNotice>
+        )}
         <ul className="mt-8 grid gap-6 sm:grid-cols-2">
           {rows.map((r, i) => (
             <li key={r.label}>

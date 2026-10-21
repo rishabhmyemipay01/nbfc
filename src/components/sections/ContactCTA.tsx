@@ -3,7 +3,11 @@ import { Container } from '@/components/ui/Container';
 
 export default function ContactCTA() {
   return (
-    <section aria-labelledby="cta-title" className="bg-surface py-12 sm:py-16 lg:py-20">
+    <section
+      id="contact"
+      aria-labelledby="cta-title"
+      className="bg-surface py-12 sm:py-16 lg:py-20"
+    >
       <Container className="max-w-6xl">
         <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#17437c] to-navy text-white sm:rounded-[2.5rem]">
           <div
