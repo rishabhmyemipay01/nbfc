@@ -1,10 +1,11 @@
 import type { CompanyInfo } from '@/types';
 
+const registeredOffice =
+  '188, 1st Floor, Rachna Nagar, Subhash Nagar, Huzur Bhopal, Madhya Pradesh 462023';
+
 /**
  * Single source of truth for company details.
- * Any field set to null is rendered as a clearly marked placeholder and MUST be replaced with
- * officially approved information before the site is made public.
- * Contact details, CIN and registered office come from the company letterhead.
+ * The website policies supply the current registered office and RBI registration.
  * Other facts come from the company's "Brief Summary of Company" document.
  */
 export const company: CompanyInfo = {
@@ -21,15 +22,13 @@ export const company: CompanyInfo = {
   rbiOffice: 'RBI Bhopal',
   operatingLocations: ['Bhopal', 'Jabalpur', 'Sagar'],
   cin: 'U65921MP1995PTC024674',
-  rbiRegistrationNumber: null,
-  registeredOffice: 'E-2/180, 1st Floor, Arera Colony, Bhopal - 462016',
+  rbiRegistrationNumber: 'B-03.00180',
+  registeredOffice,
   contact: {
     email: 'sukhchain@sukhchain.in',
     phone: '0755 - 4202308, 4276976',
     phoneNumbers: ['0755-4202308', '0755-4276976'],
-    address: 'E-2/180, 1st Floor, Arera Colony, Bhopal - 462016',
+    address: registeredOffice,
     officeHours: null,
   },
 };
-
-export const PLACEHOLDER_TEXT = '[To be provided by the company]';

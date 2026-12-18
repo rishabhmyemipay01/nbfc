@@ -1,6 +1,5 @@
 import { ArrowUpRight, Building2, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Placeholder } from '@/components/common/Placeholder';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
 import { company } from '@/config/company';
@@ -97,16 +96,18 @@ export default function AboutHero() {
                   </span>
                 </div>
                 <dl className="mt-8 space-y-4 border-t border-white/15 pt-6 text-sm">
-                  <div>
-                    <dt className="text-white/60">CIN</dt>
-                    <dd className="mt-0.5">{company.cin ?? <Placeholder label="CIN" />}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/60">Registered office</dt>
-                    <dd className="mt-0.5">
-                      {company.registeredOffice ?? <Placeholder label="Registered office" />}
-                    </dd>
-                  </div>
+                  {company.cin && (
+                    <div>
+                      <dt className="text-white/60">CIN</dt>
+                      <dd className="mt-0.5">{company.cin}</dd>
+                    </div>
+                  )}
+                  {company.registeredOffice && (
+                    <div>
+                      <dt className="text-white/60">Registered office</dt>
+                      <dd className="mt-0.5">{company.registeredOffice}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt className="text-white/60">Date of incorporation</dt>
                     <dd className="mt-0.5">

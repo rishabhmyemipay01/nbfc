@@ -16,14 +16,19 @@ export default function Policies() {
         accent="clearly disclosed"
         description="Our policies, codes and statutory information in one place."
         actions={
-          <ButtonLink to="/grievance-redressal" arrow>
-            Grievance Redressal
-          </ButtonLink>
+          <>
+            <ButtonLink to="/grievance-redressal" arrow>
+              Grievance Redressal
+            </ButtonLink>
+            <ButtonLink to="/interest-rate-policy#loan-charges" variant="text" arrow>
+              Loan charges
+            </ButtonLink>
+          </>
         }
         glanceTitle="In this section"
         glance={[
           { label: 'Customer policies', value: 'Privacy, Terms, Fair Practices' },
-          { label: 'Pricing', value: 'Interest Rate Policy' },
+          { label: 'Pricing', value: 'Interest rates and loan charges' },
           { label: 'Regulatory', value: 'Disclosures and grievance redressal' },
         ]}
         nextId="policy-list"

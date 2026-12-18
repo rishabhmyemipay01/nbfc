@@ -28,6 +28,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: 'Our Solutions', to: '/financial-solutions' },
       { label: 'Interest Rate Policy', to: '/interest-rate-policy' },
+      { label: 'Loan Charges', to: '/interest-rate-policy#loan-charges' },
     ],
   },
   {

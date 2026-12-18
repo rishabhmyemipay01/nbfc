@@ -1,5 +1,4 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { Placeholder, ReviewNotice } from '@/components/common/Placeholder';
 import ContactCTA from '@/components/sections/ContactCTA';
 import PageHero from '@/components/sections/PageHero';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -18,7 +17,12 @@ export default function ContactUs() {
     { icon: Phone, label: 'Phone', value: contact.phone },
     { icon: Mail, label: 'Email', value: contact.email },
     { icon: Clock, label: 'Office hours', value: contact.officeHours },
-  ];
+  ].filter((row) => row.value);
+  const glance = [
+    { label: 'Phone', value: contact.phone },
+    { label: 'Email', value: contact.email },
+    { label: 'Areas we serve', value: cities },
+  ].filter((row) => row.value);
   return (
     <>
       <PageHero
@@ -37,11 +41,7 @@ export default function ContactUs() {
           </>
         }
         glanceTitle="Reach us"
-        glance={[
-          { label: 'Phone', value: contact.phone ?? <Placeholder label="Phone" /> },
-          { label: 'Email', value: contact.email ?? <Placeholder label="Email" /> },
-          { label: 'Areas we serve', value: cities },
-        ]}
+        glance={glance}
         nextId="contact-details"
         nextLabel="Contact details"
       />
@@ -52,20 +52,17 @@ export default function ContactUs() {
           title="Our contact details"
           description="Reach out by phone or email, or visit our office."
         />
-        {contact.officeHours === null && (
-          <ReviewNotice>Office hours have not been supplied yet.</ReviewNotice>
-        )}
         <ul className="mt-8 grid gap-6 sm:grid-cols-2">
           {rows.map((r, i) => (
-            <li key={r.label}>
+            <li key={r.label} className={rows.length % 2 ? 'first:sm:col-span-2' : undefined}>
               <Reveal delay={i * 0.06} className="h-full">
                 <div className="flex h-full gap-4 rounded-3xl border border-black/5 bg-surface p-6">
                   <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
                     <r.icon className="size-6" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 wrap-anywhere">
                     <h3 className="text-lg font-bold text-navy">{r.label}</h3>
-                    <p className="mt-1 text-muted">{r.value ?? <Placeholder label={r.label} />}</p>
+                    <p className="mt-1 text-muted">{r.value}</p>
                   </div>
                 </div>
               </Reveal>

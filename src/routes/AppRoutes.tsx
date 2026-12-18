@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import MainLayout from '@/components/layout/MainLayout';
 import AboutUs from '@/pages/AboutUs';
@@ -7,9 +8,10 @@ import FinancialSolutions from '@/pages/FinancialSolutions';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
 import Policies from '@/pages/Policies';
-import PolicyDocument from '@/pages/PolicyDocument';
 import WhyChooseUs from '@/pages/WhyChooseUs';
 import { policies } from '@/data/policies';
+
+const PolicyDocument = lazy(() => import('@/pages/PolicyDocument'));
 
 export default function AppRoutes() {
   return (

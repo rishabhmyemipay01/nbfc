@@ -56,7 +56,6 @@ export interface CompanyInfo {
   formerName: string | null;
   rbiOffice: string;
   operatingLocations: string[];
-  /** Official identifiers: null means "not yet supplied" and renders as a placeholder. */
   cin: string | null;
   rbiRegistrationNumber: string | null;
   registeredOffice: string | null;
@@ -73,6 +72,8 @@ export interface PolicyMetadata {
   slug: string;
   title: string;
   description: string;
+  introduction?: string;
+  shortcuts?: NavigationItem[];
   icon: LucideIcon;
   effectiveDate: string | null;
   version: string | null;

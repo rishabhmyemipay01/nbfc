@@ -1,26 +1,25 @@
+import type { ReactNode } from 'react';
 import { company } from '@/config/company';
-import { corporateAdvisor, directors, statutoryAuditor } from '@/data/management';
+import { fairPracticesCode } from './fairPracticesCode';
+import { grievanceRedressal } from './grievanceRedressal';
+import { interestRatePolicy } from './interestRatePolicy';
+import { regulatoryDisclosures } from './regulatoryDisclosures';
 
 export interface PolicyFact {
   label: string;
-  /** null renders as a placeholder until the company supplies the value. */
-  value: string | null;
+  value: string;
 }
 
 export interface PolicySection {
   heading: string;
   paragraphs?: string[];
-  bullets?: string[];
+  id?: string;
+  content?: ReactNode;
   facts?: PolicyFact[];
 }
 
 const name = company.name;
 
-/**
- * Draft page content. Facts come from the company's "Brief Summary of Company" document; the
- * policy wording is general NBFC practice and MUST be reviewed and approved by the company's
- * legal / compliance team before the site is made public.
- */
 export const policySections: Record<string, PolicySection[]> = {
   'privacy-policy': [
     {
@@ -62,7 +61,9 @@ export const policySections: Record<string, PolicySection[]> = {
       paragraphs: [
         'You may contact us to ask what information we hold about you or to request a correction.',
       ],
-      facts: [{ label: 'Privacy contact email', value: company.contact.email }],
+      facts: company.contact.email
+        ? [{ label: 'Privacy contact email', value: company.contact.email }]
+        : undefined,
     },
     {
       heading: 'Changes to this policy',
@@ -114,195 +115,12 @@ export const policySections: Record<string, PolicySection[]> = {
       ],
     },
     {
-      heading: 'Governing law and jurisdiction',
+      heading: 'Governing law',
       paragraphs: ['These terms are governed by the laws of India.'],
-      facts: [{ label: 'Courts having jurisdiction', value: null }],
     },
   ],
-  'fair-practices-code': [
-    {
-      heading: 'Our commitment',
-      paragraphs: [
-        'Our guiding principles are a commitment to excellence and adherence to ethical and transparent dealings. This Fair Practices Code sets out how we deal with customers.',
-      ],
-    },
-    {
-      heading: 'Information and transparency',
-      paragraphs: [
-        'We provide customers with clear information about loan terms, interest, charges and obligations in writing, in a language the customer understands, before any commitment is made.',
-      ],
-    },
-    {
-      heading: 'Loan appraisal and terms',
-      bullets: [
-        'Applications are assessed fairly and consistently.',
-        'Sanction terms and conditions are communicated in writing and a copy of the loan agreement is provided to the borrower.',
-        'Changes to terms are made only with prior notice to the customer.',
-      ],
-    },
-    {
-      heading: 'Interest and charges',
-      paragraphs: [
-        'Interest and other charges are determined and disclosed as described in our Interest Rate Policy.',
-      ],
-    },
-    {
-      heading: 'Collection and recovery',
-      paragraphs: [
-        'We follow lawful, courteous and respectful practices. We do not use harassment, intimidation or unreasonable contact in collection, and we contact customers only at reasonable hours.',
-      ],
-    },
-    {
-      heading: 'Customer information and confidentiality',
-      paragraphs: [
-        'Customer information is kept confidential and used only for the purpose for which it was provided, except where disclosure is required by law.',
-      ],
-    },
-    {
-      heading: 'Grievance redressal',
-      paragraphs: [
-        'Customers who are dissatisfied can follow the process described on our Grievance Redressal page.',
-      ],
-    },
-    {
-      heading: 'Review of this code',
-      paragraphs: [
-        'This code is reviewed periodically and is subject to the guidelines issued by the Reserve Bank of India from time to time.',
-      ],
-      facts: [{ label: 'Date of board approval', value: null }],
-    },
-  ],
-  'grievance-redressal': [
-    {
-      heading: 'How to raise a grievance',
-      paragraphs: [
-        'If you have a complaint about our service, please contact us using the details below. Please mention your name, contact details and a brief description of the issue.',
-      ],
-      facts: [
-        { label: 'Customer care email', value: company.contact.email },
-        { label: 'Customer care phone', value: company.contact.phone },
-        { label: 'Office address', value: company.contact.address },
-      ],
-    },
-    {
-      heading: 'Level 1: Customer care',
-      paragraphs: [
-        'Your complaint will be acknowledged and examined by our customer care team, and we will respond with the outcome or the next step.',
-      ],
-      facts: [{ label: 'Acknowledgement and resolution timeline', value: null }],
-    },
-    {
-      heading: 'Level 2: Grievance Redressal Officer',
-      paragraphs: [
-        'If you are not satisfied with the response, you may escalate the matter to our Grievance Redressal Officer.',
-      ],
-      facts: [
-        { label: 'Name of Grievance Redressal Officer', value: null },
-        { label: 'Contact number', value: null },
-        { label: 'Email', value: null },
-      ],
-    },
-    {
-      heading: 'Level 3: Reserve Bank of India',
-      paragraphs: [
-        `If your complaint is not resolved within 30 days, or you are not satisfied with our response, you may lodge a complaint with the Reserve Bank of India under the RBI Integrated Ombudsman Scheme through the RBI complaint portal at https://cms.rbi.org.in.`,
-        `${name} functions under the RBI regional office at Bhopal.`,
-      ],
-    },
-  ],
-  'interest-rate-policy': [
-    {
-      heading: 'Objective and scope',
-      paragraphs: [
-        `This policy describes the principles ${name} follows in setting interest rates and charges on its vehicle and asset finance, hire purchase, lease and loan products.`,
-      ],
-    },
-    {
-      heading: 'Factors considered in pricing',
-      bullets: [
-        'Cost of funds and operating costs',
-        'Tenure of the facility',
-        'Type of asset financed, including new or used vehicles',
-        'Credit profile and risk assessment of the customer',
-        'Regulatory requirements and prevailing market conditions',
-      ],
-    },
-    {
-      heading: 'Rates and charges',
-      paragraphs: [
-        'No specific interest rates are published on this website. The applicable rate and all charges are communicated to the customer in writing before the facility is sanctioned.',
-      ],
-      facts: [
-        { label: 'Range of interest rates', value: null },
-        { label: 'Processing and other charges', value: null },
-      ],
-    },
-    {
-      heading: 'Disclosure to customers',
-      paragraphs: [
-        'We do not levy any charge that has not been disclosed to the customer in the loan agreement or sanction terms.',
-      ],
-    },
-    {
-      heading: 'Review of this policy',
-      paragraphs: ['Rates and this policy are reviewed periodically by the Board of Directors.'],
-      facts: [{ label: 'Date of last board review', value: null }],
-    },
-  ],
-  'regulatory-disclosures': [
-    {
-      heading: 'Corporate identity',
-      facts: [
-        { label: 'Legal name', value: name },
-        { label: 'Formerly known as', value: company.formerName },
-        { label: 'Corporate Identification Number (CIN)', value: company.cin },
-        { label: 'Date of incorporation', value: company.incorporationDate },
-        { label: 'Originally registered with', value: company.incorporationRoc },
-        { label: 'Presently registered with', value: company.currentRoc },
-        { label: 'Registered office', value: company.registeredOffice },
-      ],
-    },
-    {
-      heading: 'RBI registration',
-      paragraphs: [
-        `${name} is a Non-Banking Financial Company engaged in asset finance in the automobile sector (new and used). It is not a bank.`,
-      ],
-      facts: [
-        { label: 'Regulator office', value: company.rbiOffice },
-        { label: 'RBI Certificate of Registration number', value: company.rbiRegistrationNumber },
-      ],
-    },
-    {
-      heading: 'Board of Directors',
-      bullets: directors.map((d) => `${d.name} (${d.role})`),
-    },
-    {
-      heading: 'Corporate advisor and statutory auditors',
-      bullets: [
-        `${corporateAdvisor.name}, ${corporateAdvisor.role}`,
-        `${statutoryAuditor.name}, ${statutoryAuditor.role}`,
-      ],
-    },
-    {
-      heading: 'Business operations and arrangements',
-      paragraphs: [
-        `The company operates in ${company.operatingLocations.join(', ')} and their surrounding locations.`,
-        'The company is also involved in a co-lending or BC business model with Shriram Finance Limited.',
-      ],
-    },
-    {
-      heading: 'Credit ratings',
-      facts: [{ label: 'Credit rating and rating agency', value: null }],
-    },
-    {
-      heading: 'Financial disclosures',
-      facts: [{ label: 'Latest audited financial statements', value: null }],
-    },
-    {
-      heading: 'Other statutory notices',
-      paragraphs: [
-        'Additional statutory notices, if any, will be published here as required by law.',
-      ],
-    },
-  ],
+  'fair-practices-code': fairPracticesCode,
+  'grievance-redressal': grievanceRedressal,
+  'interest-rate-policy': interestRatePolicy,
+  'regulatory-disclosures': regulatoryDisclosures,
 };

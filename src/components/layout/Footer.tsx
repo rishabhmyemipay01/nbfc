@@ -1,6 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Placeholder } from '@/components/common/Placeholder';
 import { Container } from '@/components/ui/Container';
 import { Logo } from '@/components/ui/Logo';
 import { company } from '@/config/company';
@@ -30,18 +29,20 @@ export default function Footer() {
             {company.description}
           </p>
           <address className="mt-6 space-y-3 text-sm text-white/80 not-italic">
-            <p className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
-              <span>
-                <span className="block font-semibold text-white">Registered Office</span>
-                {contact.address ?? <Placeholder label="Registered office address" />}
-              </span>
-            </p>
-            <p className="flex gap-3">
-              <Phone className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
-              <span>
-                {contact.phoneNumbers.length > 0 ? (
-                  contact.phoneNumbers.map((n, i) => (
+            {contact.address && (
+              <p className="flex gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
+                <span>
+                  <span className="block font-semibold text-white">Registered Office</span>
+                  {contact.address}
+                </span>
+              </p>
+            )}
+            {contact.phoneNumbers.length > 0 && (
+              <p className="flex gap-3">
+                <Phone className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
+                <span>
+                  {contact.phoneNumbers.map((n, i) => (
                     <span key={n}>
                       {i > 0 && ', '}
                       <a
@@ -51,22 +52,18 @@ export default function Footer() {
                         {n}
                       </a>
                     </span>
-                  ))
-                ) : (
-                  <Placeholder label="Phone" />
-                )}
-              </span>
-            </p>
-            <p className="flex gap-3">
-              <Mail className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
-              {contact.email ? (
+                  ))}
+                </span>
+              </p>
+            )}
+            {contact.email && (
+              <p className="flex gap-3">
+                <Mail className="mt-0.5 size-4 shrink-0 text-[#ff9da2]" aria-hidden="true" />
                 <a href={`mailto:${contact.email}`} className="hover:text-white hover:underline">
                   {contact.email}
                 </a>
-              ) : (
-                <Placeholder label="Email" />
-              )}
-            </p>
+              </p>
+            )}
           </address>
         </div>
 
@@ -98,9 +95,19 @@ export default function Footer() {
           <p>
             {company.name}
             {company.formerName && ` (formerly known as ${company.formerName})`} is a Non-Banking
-            Financial Company and is not a bank. CIN: {company.cin ?? <Placeholder label="CIN" />} ·
-            RBI Certificate of Registration:{' '}
-            {company.rbiRegistrationNumber ?? <Placeholder label="RBI registration no." />}
+            Financial Company and is not a bank.
+            {company.cin && ` CIN: ${company.cin}`}
+            {company.rbiRegistrationNumber && (
+              <>
+                {' · RBI Certificate of Registration: '}
+                <Link
+                  to="/regulatory-disclosures#rbi-registration"
+                  className="underline underline-offset-2 hover:text-white"
+                >
+                  {company.rbiRegistrationNumber}
+                </Link>
+              </>
+            )}
           </p>
           <p>
             © {new Date().getFullYear()} {company.name}. All rights reserved. This website is for
