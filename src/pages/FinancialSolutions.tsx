@@ -1,4 +1,4 @@
-import { Bike, Car, CarTaxiFront, Handshake, MapPin, Truck } from 'lucide-react';
+import { Bike, Car, CarTaxiFront, MapPin, MessagesSquare, Truck } from 'lucide-react';
 import ApproachSection from '@/components/sections/ApproachSection';
 import ContactCTA from '@/components/sections/ContactCTA';
 import PageHero from '@/components/sections/PageHero';
@@ -24,7 +24,7 @@ const segments = [
 export default function FinancialSolutions() {
   usePageMeta(
     'Financial Solutions',
-    'Asset finance for new and used automobiles, hire purchase, lease, loans, investments and wealth management from Sukhchain Hire Purchase.',
+    'Explore vehicle and equipment financing, hire purchase and leasing from Sukhchain Hire Purchase.',
   );
   const cities = company.operatingLocations.join(', ');
   const reach = [
@@ -34,9 +34,9 @@ export default function FinancialSolutions() {
       text: `We operate in ${cities} and their surrounding locations.`,
     },
     {
-      icon: Handshake,
-      title: 'Co-lending and BC partnership',
-      text: 'We are also involved in a co-lending or BC business model with Shriram Finance Limited.',
+      icon: MessagesSquare,
+      title: 'Enquire about your area',
+      text: 'Tell us your town or postcode and what you want to finance so we can check availability in your area.',
     },
   ];
   return (
@@ -45,7 +45,7 @@ export default function FinancialSolutions() {
         eyebrow="Financial Solutions"
         title="Vehicle and asset finance,"
         accent="done responsibly"
-        description="We finance new and used automobiles, supporting the growth of the transport and infrastructure sector with ethical and transparent dealings."
+        description="We help individuals and businesses finance new and used vehicles and equipment through loans, hire purchase and leasing."
         actions={
           <>
             <ButtonLink to="/contact-us" arrow>
@@ -58,7 +58,7 @@ export default function FinancialSolutions() {
         }
         glanceTitle="At a glance"
         glance={[
-          { label: 'We finance', value: 'New and used automobiles' },
+          { label: 'We finance', value: 'Vehicles and equipment' },
           { label: 'Facilities', value: 'Hire purchase, lease and loans' },
           { label: 'Operating in', value: cities },
         ]}
@@ -94,7 +94,6 @@ export default function FinancialSolutions() {
           id="reach-title"
           eyebrow="Our Reach"
           title="Serving customers where they are"
-          description="Our solutions are available through our operations in the region, and through our partnership with Shriram Finance Limited."
         />
         <ul className="grid gap-6 md:grid-cols-2">
           {reach.map((c, i) => (

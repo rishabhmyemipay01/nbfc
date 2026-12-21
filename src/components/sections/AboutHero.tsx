@@ -2,7 +2,7 @@ import { ArrowUpRight, Building2, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
-import { company } from '@/config/company';
+import { company, companyProfile } from '@/config/company';
 import { whyChooseUs } from '@/data/content';
 import { notchClip } from '@/utils/notchClip';
 
@@ -46,11 +46,7 @@ export default function AboutHero() {
               >
                 Finance with purpose, delivered <span className="text-brand">with care</span>
               </h1>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy/75">
-                {company.name} is a Non-Banking Financial Company in India, building lasting
-                relationships through responsible financial services and ethical, transparent
-                dealings.
-              </p>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy/75">{companyProfile}</p>
               <div className="mt-9 flex items-center gap-3">
                 <Link
                   to="/financial-solutions"

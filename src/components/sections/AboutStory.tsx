@@ -2,7 +2,7 @@ import { BarChart3, ShieldCheck, Users } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
-import { company } from '@/config/company';
+import { company, companyProfile } from '@/config/company';
 
 const highlights = [
   {
@@ -33,7 +33,7 @@ interface AboutStoryProps {
 export default function AboutStory({ variant = 'about' }: AboutStoryProps) {
   const isHome = variant === 'home';
   const stats = [
-    { label: 'Established in', value: String(company.foundedYear), sub: 'ROC Punjab' },
+    { label: 'Established in', value: String(company.foundedYear), sub: company.incorporationRoc },
     {
       label: 'Operating in',
       value: `${company.operatingLocations.length} Cities`,
@@ -113,23 +113,17 @@ export default function AboutStory({ variant = 'about' }: AboutStoryProps) {
         </h2>
         <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
           {isHome ? (
-            <p>
-              {company.name} is a Non-Banking Financial Company established in {company.foundedYear}
-              , financing new and used automobiles across {company.operatingLocations.join(', ')}{' '}
-              and surrounding locations. Our mission is to offer financial solutions that are
-              transparent, responsible and genuinely useful to the people and businesses we serve.
-            </p>
+            <p>{companyProfile}</p>
           ) : (
             <>
               <p>
-                {company.name} was established with the vision to support transport and
-                infrastructure sector growth by providing finance facilities for all kinds of
-                automobiles. We aim to be known not only by our volumes but also by our value.
+                Sukhchain began as a private limited company in {company.foundedYear}. In 2002, it
+                became a public limited company under the name {company.formerName}. Today, we
+                operate as {company.name}.
               </p>
               <p>
-                We operate in {company.operatingLocations.join(', ')} and their surrounding
-                locations, and are also involved in a co-lending or BC business model with Shriram
-                Finance Limited.
+                We help individuals and businesses in and around Bhopal, Jabalpur and Sagar finance
+                new and used vehicles, from two-wheelers and cars to commercial vehicles.
               </p>
             </>
           )}

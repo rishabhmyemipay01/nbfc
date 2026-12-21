@@ -113,9 +113,9 @@ export const strengths: ValuePoint[] = [
     icon: MapPin,
   },
   {
-    title: 'Strong Partnerships',
-    description: 'Involved in a co-lending or BC business model with Shriram Finance Limited.',
-    icon: Handshake,
+    title: 'Clear Loan Terms',
+    description: 'We explain the interest rate, fees and repayment schedule before you borrow.',
+    icon: MessagesSquare,
   },
 ];
 
@@ -179,13 +179,12 @@ export const faqs: FAQItem[] = [
     id: 'solutions',
     question: 'Which financial solutions do you offer?',
     answer:
-      'We specialise in asset finance for new and used automobiles, including commercial vehicles, cars, two-wheelers and three-wheelers, along with hire purchase, lease, loans, investments and wealth management services. Detailed eligibility and terms are shared directly by our team.',
+      'We finance equipment and new and used vehicles, including commercial vehicles, cars, two-wheelers and three-wheelers. We also offer hire purchase and leasing. Contact us to discuss eligibility and terms.',
   },
   {
     id: 'locations',
     question: 'Where do you operate?',
-    answer:
-      'We operate in Bhopal, Jabalpur, Sagar and their surrounding locations. We are also involved in a co-lending or BC business model with Shriram Finance Limited.',
+    answer: 'We serve Bhopal, Jabalpur, Sagar and the surrounding areas in Madhya Pradesh.',
   },
   {
     id: 'experience',
@@ -197,7 +196,13 @@ export const faqs: FAQItem[] = [
     id: 'rates',
     question: 'How are interest rates and charges determined?',
     answer:
-      'Our approach is described in the Interest Rate Policy. Specific rates and charges are always disclosed in writing before any commitment is made.',
+      'We consider your repayment capacity, credit history, loan term and the asset you are financing. Our Interest Rate Policy explains how we set rates. We share your rate and charges in writing before you commit.',
+  },
+  {
+    id: 'repayment-support',
+    question: 'What should I do if I may miss a repayment?',
+    answer:
+      'Contact us as early as possible to discuss your circumstances and ask whether a change to your repayment schedule is available. Any change requires approval.',
   },
   {
     id: 'grievance',

@@ -14,8 +14,32 @@ export default function ContactUs() {
   const cities = company.operatingLocations.join(', ');
   const rows = [
     { icon: MapPin, label: 'Registered office', value: contact.address },
-    { icon: Phone, label: 'Phone', value: contact.phone },
-    { icon: Mail, label: 'Email', value: contact.email },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: contact.phoneNumbers.length
+        ? contact.phoneNumbers.map((phone, index) => (
+            <span key={phone}>
+              {index > 0 && ' or '}
+              <a
+                className="whitespace-nowrap underline"
+                href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+              >
+                {phone}
+              </a>
+            </span>
+          ))
+        : contact.phone,
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      value: contact.email && (
+        <a className="underline" href={`mailto:${contact.email}`}>
+          {contact.email}
+        </a>
+      ),
+    },
     { icon: Clock, label: 'Office hours', value: contact.officeHours },
   ].filter((row) => row.value);
   const glance = [
@@ -50,7 +74,7 @@ export default function ContactUs() {
           id="contact-title"
           eyebrow="Get in Touch"
           title="Our contact details"
-          description="Reach out by phone or email, or visit our office."
+          description="Call or email us with your questions. If you plan to visit our Rachna Nagar office, please call ahead to arrange a convenient time."
         />
         <ul className="mt-8 grid gap-6 sm:grid-cols-2">
           {rows.map((r, i) => (

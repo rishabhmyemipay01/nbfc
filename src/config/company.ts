@@ -13,7 +13,7 @@ export const company: CompanyInfo = {
   shortName: 'Sukhchain Hire Purchase',
   tagline: 'Financial Solutions for a Stronger Tomorrow',
   description:
-    'Sukhchain Hire Purchase Private Limited is a Non-Banking Financial Company, established in 1995, financing new and used automobiles with ethical and transparent dealings.',
+    'Sukhchain Hire Purchase Private Limited is a Bhopal-based NBFC specialising in vehicle and equipment financing, hire purchase and leasing.',
   foundedYear: 1995,
   incorporationDate: '25 May 1995',
   incorporationRoc: 'ROC Punjab',
@@ -32,3 +32,5 @@ export const company: CompanyInfo = {
     officeHours: null,
   },
 };
+
+export const companyProfile = `Established in ${company.foundedYear}, ${company.name} is a non-banking financial company with its registered office in Bhopal, Madhya Pradesh. We specialise in vehicle and equipment financing, hire purchase and leasing, supporting individuals and businesses with accessible and transparent financial solutions.`;

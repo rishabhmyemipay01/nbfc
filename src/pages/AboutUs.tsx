@@ -8,7 +8,7 @@ import { governancePoints } from '@/data/content';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function AboutUs() {
-  usePageMeta('About Us', `Learn about ${company.name}, an Indian NBFC established in 1995.`);
+  usePageMeta('About Us', company.description);
   return (
     <>
       <AboutHero />

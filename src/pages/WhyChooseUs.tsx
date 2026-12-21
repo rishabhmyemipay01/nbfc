@@ -33,7 +33,7 @@ export default function WhyChooseUs() {
         glance={[
           { label: 'Established', value: String(company.foundedYear) },
           { label: 'Operating in', value: company.operatingLocations.join(', ') },
-          { label: 'Partnership', value: 'Shriram Finance Limited (co-lending / BC)' },
+          { label: 'Specialising in', value: 'Vehicle and equipment finance' },
         ]}
         nextId="principles"
         nextLabel="Our principles"
@@ -49,7 +49,7 @@ export default function WhyChooseUs() {
         id="strengths-title"
         eyebrow="Our Strengths"
         title="Experience you can rely on"
-        description="The people, practices and partnerships behind our service."
+        description="The people and practices behind our service."
         points={strengths}
         tone="surface"
       />

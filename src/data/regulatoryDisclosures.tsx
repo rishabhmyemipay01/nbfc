@@ -29,14 +29,9 @@ export const regulatoryDisclosures: PolicySection[] = [
               )}
             </>,
           ],
-          [
-            'CIN and incorporation',
-            <>
-              {company.cin}
-              <br />
-              {company.incorporationDate}, {company.currentRoc}
-            </>,
-          ],
+          ['Corporate Identity Number (CIN)', company.cin],
+          ['Date of incorporation', company.incorporationDate],
+          ['Current Registrar of Companies', company.currentRoc],
           [
             'Registered office',
             <>
@@ -89,17 +84,24 @@ export const regulatoryDisclosures: PolicySection[] = [
           ]}
         />
         <p>
-          For audited financial statements, annual returns, credit ratings, liquidity disclosures
-          and statutory notices, <Link to="/contact-us">contact Sukhchain</Link>.
+          To request audited financial statements, annual returns, credit ratings, liquidity
+          disclosures or statutory notices,{' '}
+          {company.contact.email ? (
+            <>
+              email <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>
+            </>
+          ) : (
+            <Link to="/contact-us">contact Sukhchain</Link>
+          )}
+          .
         </p>
       </>
     ),
   },
   {
-    heading: 'Asset finance and partnerships',
+    heading: 'Asset finance',
     paragraphs: [
       'We offer vehicle and equipment finance, hire purchase and leasing in and around Bhopal, Jabalpur and Sagar.',
-      'The company is also involved in a co-lending or BC business model with Shriram Finance Limited.',
     ],
   },
   {

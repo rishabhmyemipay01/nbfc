@@ -164,7 +164,11 @@ export const interestRatePolicy: PolicySection[] = [
           ]}
         />
         <p>Taxes apply as per government rules.</p>
-        <h3 className="pt-4 text-xl font-bold text-navy">My EMI cooling-off period</h3>
+        <h3 className="pt-4 text-xl font-bold text-navy">My EMI pricing and cooling-off period</h3>
+        <p>
+          Before you accept a My EMI loan, check your Key Facts Statement (KFS) for the interest
+          rate, fees, annual percentage rate (APR), total repayment amount and due date.
+        </p>
         <p>
           Your KFS shows the cooling-off period, which is at least one day. During the cooling-off
           period, repay the principal plus the proportionate APR cost for the time used, without

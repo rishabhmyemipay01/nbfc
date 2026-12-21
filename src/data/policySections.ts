@@ -68,7 +68,7 @@ export const policySections: Record<string, PolicySection[]> = {
     {
       heading: 'Changes to this policy',
       paragraphs: [
-        'We may update this policy from time to time. The latest version is always published on this page.',
+        'We review this policy periodically and publish the latest version on this page.',
       ],
     },
   ],
@@ -116,7 +116,9 @@ export const policySections: Record<string, PolicySection[]> = {
     },
     {
       heading: 'Governing law',
-      paragraphs: ['These terms are governed by the laws of India.'],
+      paragraphs: [
+        'These terms are governed by the laws of India. Any disputes shall be subject to the jurisdiction of the competent courts and authorities under applicable law.',
+      ],
     },
   ],
   'fair-practices-code': fairPracticesCode,
